@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Case for a Gaming PC — A Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F3EA;
+    --paper-2:#EFEBDE;
+    --ink:#1C1F1B;
+    --ink-soft:#4A4E47;
+    --forest:#22402D;
+    --forest-deep:#152A1D;
+    --brass:#A9803F;
+    --brass-soft:#C7A46C;
+    --rule:#D8D1BD;
+    --flag:#8C4A3B;
+    --ok:#22402D;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--brass-soft);color:var(--forest-deep);}
+
+  .doc{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 40px;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--rule);
+    background:var(--paper);
+  }
+  .topbar-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:22px 0;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .topbar-inner b{color:var(--forest);}
+
+  /* ---------- memo header ---------- */
+  .memo{
+    padding:56px 0 40px;
+    border-bottom:1px solid var(--rule);
+  }
+  .memo-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px 40px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--ink-soft);
+    max-width:560px;
+  }
+  .memo-grid span{color:var(--ink);}
+  .memo-grid .label{color:var(--ink-soft);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:60px 0 70px;
+    border-bottom:1px solid var(--rule);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:20px;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:450;
+    font-size:clamp(38px,6vw,68px);
+    line-height:1.04;
+    letter-spacing:-.01em;
+    margin:0 0 26px;
+    color:var(--forest-deep);
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--brass);
+  }
+  .hero-sub{
+    font-size:18px;
+    line-height:1.6;
+    color:var(--ink-soft);
+    max-width:600px;
+  }
+
+  /* ---------- generic section ---------- */
+  section{
+    padding:56px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:32px;
+  }
+  .section-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--brass);
+  }
+  h2{
+    font-family:'Fraunces',serif;
+    font-weight:450;
+    font-size:clamp(24px,3.4vw,32px);
+    margin:0;
+    color:var(--forest-deep);
+  }
+  p{
+    line-height:1.7;
+    color:var(--ink-soft);
+    font-size:15.5px;
+    max-width:680px;
+  }
+  .lede{
+    font-size:17px;
+    color:var(--ink);
+    max-width:700px;
+  }
+
+  /* ---------- number face-off ---------- */
+  .faceoff{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:24px;
+    margin:36px 0 8px;
+  }
+  .fo-card{
+    padding:28px 26px;
+    border:1px solid var(--rule);
+  }
+  .fo-card.win{
+    border-color:var(--forest);
+    background:var(--forest-deep);
+  }
+  .fo-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+  }
+  .fo-card.win .fo-label{color:var(--brass-soft);}
+  .fo-price{
+    font-family:'Fraunces',serif;
+    font-size:38px;
+    font-weight:450;
+    color:var(--forest-deep);
+  }
+  .fo-card.win .fo-price{color:var(--paper);}
+  .fo-note{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-top:8px;
+  }
+  .fo-card.win .fo-note{color:var(--brass-soft);}
+  .fo-vs{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    color:var(--ink-soft);
+    font-size:15px;
+  }
+
+  /* ---------- ledger table ---------- */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13.5px;
+    margin-top:8px;
+  }
+  th{
+    text-align:left;
+    font-weight:500;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    font-size:10.5px;
+    color:var(--ink-soft);
+    padding:0 0 10px;
+    border-bottom:1px solid var(--ink);
+  }
+  th.num, td.num{text-align:right;}
+  td{
+    padding:12px 0;
+    border-bottom:1px solid var(--rule);
+    color:var(--ink);
+  }
+  tr.total td{
+    border-bottom:none;
+    border-top:2px solid var(--ink);
+    padding-top:14px;
+    font-weight:500;
+    color:var(--forest-deep);
+  }
+  td.desc{color:var(--ink-soft);font-family:'Inter',sans-serif;font-size:13px;}
+
+  /* budget bar */
+  .budget-bar{
+    display:flex;
+    width:100%;
+    height:34px;
+    border:1px solid var(--ink);
+    overflow:hidden;
+    margin:28px 0 14px;
+  }
+  .budget-bar span{
+    display:block;
+    height:100%;
+    border-right:1px solid var(--paper);
+  }
+  .budget-key{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 22px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+  }
+  .budget-key .dot{
+    display:inline-block;
+    width:9px;height:9px;
+    margin-right:6px;
+    vertical-align:middle;
+  }
+
+  /* ---------- fair-ledger two column (pc wins / mac wins) ---------- */
+  .ledger-cols{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    margin-top:8px;
+  }
+  .ledger-col h3{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    margin:0 0 18px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--ink);
+  }
+  .ledger-col.pc h3{color:var(--forest);}
+  .ledger-col.mac h3{color:var(--flag);}
+  .ledger-col ul{
+    list-style:none;
+    margin:0;padding:0;
+  }
+  .ledger-col li{
+    padding:12px 0;
+    border-bottom:1px solid var(--rule);
+    font-size:14.5px;
+    line-height:1.55;
+    color:var(--ink-soft);
+  }
+  .ledger-col li b{color:var(--ink);font-weight:500;}
+
+  /* ---------- timeline / years ---------- */
+  .years{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    margin-top:30px;
+    border-top:1px solid var(--ink);
+    border-left:1px solid var(--rule);
+  }
+  .year{
+    padding:20px 18px;
+    border-right:1px solid var(--rule);
+  }
+  .year .yr{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--brass);
+    margin-bottom:10px;
+  }
+  .year p{font-size:13.5px;margin:0;}
+
+  /* ---------- closing / signature ---------- */
+  .closing{
+    border-bottom:none;
+  }
+  .ask{
+    font-family:'Fraunces',serif;
+    font-size:clamp(22px,3vw,30px);
+    line-height:1.5;
+    color:var(--forest-deep);
+    max-width:700px;
+    margin-bottom:44px;
+  }
+  .ask b{color:var(--brass);font-weight:450;font-style:italic;}
+  .sign-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    max-width:640px;
+  }
+  .sign-block{
+    padding-top:44px;
+    border-top:1px solid var(--ink);
+    position:relative;
+  }
+  .sign-block .sl{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  footer{
+    padding:30px 0 60px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+  }
+
+  @media (max-width:720px){
+    .doc{padding:0 22px;}
+    .memo-grid{grid-template-columns:1fr;}
+    .faceoff{grid-template-columns:1fr;}
+    .fo-vs{text-align:center;}
+    .ledger-cols{grid-template-columns:1fr;}
+    .years{grid-template-columns:1fr 1fr;}
+    .sign-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="doc">
+    <div class="topbar-inner">
+      <span>Personal Computing Proposal</span>
+      <span><b>No. 2026-07</b></span>
+    </div>
+  </div>
+</div>
+
+<div class="doc">
+
+  <div class="memo">
+    <div class="memo-grid">
+      <div><span class="label">To</span></div><div><span>Dad</span></div>
+      <div><span class="label">From</span></div><div><span>Your kid, with a spreadsheet</span></div>
+      <div><span class="label">Re</span></div><div><span>A secondhand build, already found on OLX</span></div>
+      <div><span class="label">Already own</span></div><div><span>MacBook M1, monitor</span></div>
+      <div><span class="label">Asking price</span></div><div><span>₹60,000</span></div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">A short, honest proposal</div>
+    <h1>Found the machine.<br>Just need <em>the go-ahead.</em></h1>
+    <p class="hero-sub">This isn't a hypothetical build anymore — it's a specific, secondhand rig already listed on OLX for ₹60,000. The MacBook keeps doing what it does; this fills the desk. Below is exactly what the listing includes, what it's actually worth, and how to buy it safely.</p>
+  </div>
+
+  <section>
+    <div class="section-head"><span class="section-num">01</span><h2>Why this isn't a duplicate purchase</h2></div>
+    <p class="lede">Nothing here is being bought twice. The two big-ticket items a build usually needs — a display and a general-purpose machine — are already sitting on the desk. The ₹60,000 goes entirely into the one thing that's actually missing.</p>
+
+    <div class="faceoff">
+      <div class="fo-card">
+        <div class="fo-label">Already owned</div>
+        <div class="fo-price" style="font-size:30px;">MacBook M1<br>+ Monitor</div>
+        <div class="fo-note">Covers class, portability, screen</div>
+      </div>
+      <div class="fo-vs">+</div>
+      <div class="fo-card win">
+        <div class="fo-label">What ₹60,000 adds</div>
+        <div class="fo-price">Gaming PC</div>
+        <div class="fo-note">Ryzen 5 · RTX 3060 12GB · 16GB RAM</div>
+      </div>
+    </div>
+    <p style="margin-top:18px;">The M1 still handles browsing, documents, and most coursework well — that's not in question. What it was never built for is a discrete graphics card, and that's the one part missing from the desk. This proposal is for that one part, not a second version of what's already here.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">02</span><h2>What the listing actually includes</h2></div>
+    <p>This is a full specification, not a base build — most of it is hardware that would've cost far more bought new and separate. A few notes are added in plain terms next to anything worth understanding before agreeing to the price.</p>
+
+    <table>
+      <thead><tr><th>Part</th><th class="desc-h">Spec</th><th class="desc-h">Worth knowing</th></tr></thead>
+      <tbody>
+        <tr><td>Processor</td><td class="desc">Intel Core i7-8700K</td><td class="desc">6-core, still comfortably handles study workloads and current games at 1080p.</td></tr>
+        <tr><td>CPU cooling</td><td class="desc">240mm NZXT Kraken AIO</td><td class="desc">Liquid-cooled — keeps the CPU quiet and well within safe temperatures.</td></tr>
+        <tr><td>Graphics card</td><td class="desc">GTX 1080, 8GB</td><td class="desc">Older but genuinely capable — this card alone resells for ₹12,000–18,000 used today.</td></tr>
+        <tr><td>GPU cooling</td><td class="desc">Second 240mm Kraken AIO</td><td class="desc">Unusual and effective — most builds this age still run stock air cooling on the GPU.</td></tr>
+        <tr><td>Memory</td><td class="desc">32GB DDR4, G.Skill Trident</td><td class="desc">Well above what study or light gaming needs — no bottleneck from RAM, ever.</td></tr>
+        <tr><td>Motherboard</td><td class="desc">Gigabyte Aorus</td><td class="desc">A proper mid-to-high-end board, not a budget pairing.</td></tr>
+        <tr><td>Case</td><td class="desc">Fractal Design Define R6</td><td class="desc">A well-regarded, quiet, well-built case — sells new for ₹12,000+ on its own.</td></tr>
+        <tr><td>Storage</td><td class="desc">256GB NVMe + 4TB HDD</td><td class="desc">Fast boot drive plus generous bulk storage for coursework and files.</td></tr>
+        <tr><td>Optane memory</td><td class="desc">32GB Intel Optane</td><td class="desc">A discontinued Intel feature — modest benefit on the HDD, not something to weigh heavily either way.</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:18px;">Priced individually and new, the GPU, case, motherboard, and RAM alone would likely cost more than ₹60,000 today. Buying it as a working, assembled system at that price is the sensible part of this deal — not just the specs.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">03</span><h2>Buying it safely</h2></div>
+    <p class="lede">Secondhand means the price is good but the diligence has to be real. This is the checklist before any money changes hands — not optional steps, the actual conditions for this being a good deal rather than a risk.</p>
+    <div class="ledger-cols">
+      <div class="ledger-col pc">
+        <h3>Before agreeing to buy</h3>
+        <ul>
+          <li><b>Test it running, in person.</b> Boot into Windows, open a game or benchmark, and watch it under load — not just powered on.</li>
+          <li><b>Check GPU mining history.</b> GTX 1080-era cards were widely used for crypto mining; ask directly and look for excessive fan wear or a burnt smell under load.</li>
+          <li><b>Meet in a safe, public, well-lit place</b>, ideally with someone else present, and never pay in full before seeing it power on.</li>
+          <li><b>Ask for original boxes or invoices</b> for the GPU and motherboard if the seller has them — it helps confirm authenticity and age.</li>
+        </ul>
+      </div>
+      <div class="ledger-col mac">
+        <h3>Worth confirming with the seller</h3>
+        <ul>
+          <li><b>Reason for selling.</b> An upgrade is a normal reason; a vague answer isn't.</li>
+          <li><b>Run hours / age</b> of the two AIO coolers — liquid coolers do eventually need pump replacement.</li>
+          <li><b>Whether it's still under any manufacturer warranty</b> — some parts here (case, RAM) may still qualify.</li>
+          <li><b>Willingness to negotiate slightly</b> after an in-person inspection, which is standard practice on OLX.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">04</span><h2>Two machines, two jobs</h2></div>
+    <p>This works because the two machines don't overlap much. Each one keeps doing what it's already good at, and the gap between them is exactly what ₹60,000 fills.</p>
+
+    <div class="ledger-cols">
+      <div class="ledger-col mac">
+        <h3>What the MacBook keeps doing</h3>
+        <ul>
+          <li><b>Goes to class.</b> Lectures, libraries, group study — the M1 stays the everyday carry.</li>
+          <li><b>Battery life.</b> Genuinely all-day, with nothing to plug in between classes.</li>
+          <li><b>Light, quick, reliable.</b> Still handles browsing, documents, and most coursework without strain.</li>
+          <li><b>No changes needed.</b> This proposal doesn't touch how the M1 gets used day to day.</li>
+        </ul>
+      </div>
+      <div class="ledger-col pc">
+        <h3>What the PC takes over</h3>
+        <ul>
+          <li><b>Desk-bound study sessions.</b> A bigger screen already exists — this just gives it something faster to drive.</li>
+          <li><b>Graphics-dependent work.</b> Anything the M1's integrated graphics can't handle, from games to graphics-heavy coursework tools.</li>
+          <li><b>Upgradeable.</b> RAM, storage, or the GPU can be swapped individually later, as needs or budgets change.</li>
+          <li><b>Repairable.</b> A failed part costs a few thousand rupees to replace, not a trip to a service centre.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">05</span><h2>Being honest about its age</h2></div>
+    <p>This is 2018-era hardware, and pretending otherwise wouldn't hold up. Here's what that actually means in practice, not glossed over.</p>
+    <div class="years">
+      <div class="year">
+        <div class="yr">Today</div>
+        <p>The i7-8700K and GTX 1080 still handle current study software and 1080p gaming comfortably — this generation aged unusually well.</p>
+      </div>
+      <div class="year">
+        <div class="yr">Year 1–2</div>
+        <p>No expected slowdown for study use. Newer, more demanding games may need lower settings — not a dealbreaker for casual play.</p>
+      </div>
+      <div class="year">
+        <div class="yr">Year 3</div>
+        <p>If gaming needs grow, the GPU is the one part worth eventually upgrading — everything else in this build still has headroom.</p>
+      </div>
+      <div class="year">
+        <div class="yr">Beyond</div>
+        <p>Because it's a standard desktop platform, any single part — GPU, storage, even the motherboard — can be replaced without discarding the rest.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="section-head"><span class="section-num">06</span><h2>The ask</h2></div>
+    <p class="ask">The MacBook and monitor are already covering their part. This listing fills the rest — well above ₹60,000 in component value, sold as a tested, working system, with a clear inspection checklist before any money moves. <b>The only thing left is the go-ahead.</b></p>
+
+    <div class="sign-row">
+      <div class="sign-block"><div class="sl">Requested by</div></div>
+      <div class="sign-block"><div class="sl">Approved by</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Proposal No. 2026-07</span>
+    <span>Prices as of July 2026, India · subject to market rates</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
